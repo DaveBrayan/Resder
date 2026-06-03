@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructora Resder | Movimiento de Tierras y Obras Civiles</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asfalto: {
+                            900: '#0F1319',
+                            800: '#1A202C',
+                            700: '#2D3748',
+                            600: '#4A5568',
+                        },
+                        construccion: {
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            400: '#FBBF24',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Texturas industriales y detalles decorativos */
+        .textura-lineas {
+            background-image: repeating-linear-gradient(45deg, #F59E0B 0px, #F59E0B 10px, #0F1319 10px, #0F1319 20px);
+        }
+        .textura-asfalto {
+            background-color: #1A202C;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-asfalto-900 text-white font-sans antialiased textura-asfalto selection:bg-construccion-500 selection:text-asfalto-900">
+
+    <!-- 1. Navegación Superior / Navbar -->
+    <header class="sticky top-0 z-50 bg-asfalto-900/90 backdrop-blur-md border-b border-asfalto-700 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="h-10 w-10 flex items-center justify-center bg-construccion-500 rounded text-asfalto-900 font-extrabold text-xl shadow-lg shadow-construccion-500/20">
+                        R
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-wider text-white">CONSTRUCTORA</span>
+                        <span class="block text-xs font-bold tracking-widest text-construccion-500 -mt-1">RESDER</span>
+                    </div>
+                </div>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-4">
+                    <a href="#inicio" class="px-3 py-2 text-sm font-semibold text-white hover:text-construccion-500 transition-colors">Inicio</a>
+                    <a href="#sobre-nosotros" class="px-3 py-2 text-sm font-semibold text-gray-300 hover:text-construccion-500 transition-colors">Sobre Nosotros</a>
+                    <a href="#flota" class="px-3 py-2 text-sm font-semibold text-gray-300 hover:text-construccion-500 transition-colors">Flota de Maquinaria</a>
+                    <a href="#proyectos" class="px-3 py-2 text-sm font-semibold text-gray-300 hover:text-construccion-500 transition-colors">Proyectos</a>
+                    <a href="#contacto" class="px-3 py-2 text-sm font-semibold text-gray-300 hover:text-construccion-500 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- CTA Navbar -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#contacto" class="inline-flex items-center justify-center px-4 py-2 border border-construccion-500 rounded text-sm font-bold text-construccion-500 hover:bg-construccion-500 hover:text-asfalto-900 transition-all duration-300">
+                        Cotizar Obra
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded text-gray-400 hover:text-white hover:bg-asfalto-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-construccion-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Abrir menú principal</span>
+                        <svg class="block h-6 w-6" id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div class="hidden md:hidden bg-asfalto-900 border-b border-asfalto-700" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2.5 rounded-md text-base font-medium text-white hover:bg-asfalto-800 hover:text-construccion-500 transition-all">Inicio</a>
+                <a href="#sobre-nosotros" class="block px-3 py-2.5 rounded-md text-base font-medium text-gray-300 hover:bg-asfalto-800 hover:text-construccion-500 transition-all">Sobre Nosotros</a>
+                <a href="#flota" class="block px-3 py-2.5 rounded-md text-base font-medium text-gray-300 hover:bg-asfalto-800 hover:text-construccion-500 transition-all">Flota de Maquinaria</a>
+                <a href="#proyectos" class="block px-3 py-2.5 rounded-md text-base font-medium text-gray-300 hover:bg-asfalto-800 hover:text-construccion-500 transition-all">Proyectos</a>
+                <a href="#contacto" class="block px-3 py-2.5 rounded-md text-base font-medium text-gray-300 hover:bg-asfalto-800 hover:text-construccion-500 transition-all">Contacto</a>
+                <a href="#contacto" class="block text-center mt-4 px-4 py-2.5 bg-construccion-500 text-asfalto-900 font-bold rounded-md hover:bg-construccion-600 transition-all">Cotizar Obra</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Sección de Impacto / Hero -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 md:py-24">
+        <!-- Imagen de Fondo Oscurecida e Imponente (Tema: Excavadora trabajando) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Excavadoras pesadas en terreno de obras" 
+                 class="w-full h-full object-cover object-center filter grayscale contrast-125 brightness-50"
+                 onerror="this.src='https://images.unsplash.com/photo-1581094288338-2314dddb7eed?q=80&w=2070&auto=format&fit=crop'">
+            <!-- Degradado radial y lineal de seguridad industrial -->
+            <div class="absolute inset-0 bg-gradient-to-r from-asfalto-900 via-asfalto-900/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-asfalto-900 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Distintivo/Badge Industrial -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-asfalto-800/90 border border-construccion-500/30 rounded-full text-xs font-bold text-construccion-400 uppercase tracking-widest mb-6 shadow-md">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-construccion-500 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-construccion-500"></span>
+                    </span>
+                    Maquinaria de última generación & Ingeniería de Precisión
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight uppercase tracking-tight">
+                    Evolucionamos la <span class="text-transparent bg-clip-text bg-gradient-to-r from-construccion-400 to-construccion-600">infraestructura</span> con potencia y precisión
+                </h1>
+                
+                <p class="mt-6 text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-2xl">
+                    Lideramos el movimiento de tierras, excavaciones masivas y proyectos viales con la flota pesada más moderna del país. Cero retrasos, máxima seguridad.
+                </p>
+
+                <!-- CTAs -->
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#flota" class="inline-flex items-center justify-center px-8 py-4 rounded font-bold text-asfalto-900 bg-construccion-500 hover:bg-construccion-600 active:scale-95 transition-all duration-300 shadow-xl shadow-construccion-500/10">
+                        Explorar nuestra Flota
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                    <a href="#contacto" class="inline-flex items-center justify-center px-8 py-4 rounded font-bold text-white border-2 border-asfalto-600 hover:border-construccion-500 hover:bg-asfalto-800/50 active:scale-95 transition-all duration-300">
+                        Solicitar Cotización Técnica
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Línea Decorativa Inferior (Franja Amarilla y Negra Industrial) -->
+        <div class="absolute bottom-0 left-0 right-0 h-1.5 textura-lineas opacity-75"></div>
+    </section>
+
+    <!-- 4. Sección de Cifras (Posicionada arriba estratégicamente para dar credibilidad inmediata) -->
+    <section class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-asfalto-800 border border-asfalto-700 rounded-xl shadow-2xl p-8 lg:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 lg:gap-8 divider-y md:divider-y-0 md:divide-x divide-asfalto-700">
+                
+                <!-- Cifra 1 -->
+                <div class="flex flex-col items-center text-center px-4">
+                    <div class="p-3 bg-asfalto-900 rounded-lg border border-construccion-500/20 mb-4 text-construccion-500">
+                        <!-- Icono SVG Excavación -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <span class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                        +500,000 $\text{m}^3$
+                    </span>
+                    <span class="mt-2 text-sm font-semibold uppercase tracking-wider text-construccion-500">
+                        Excavados y removidos
+                    </span>
+                    <p class="mt-1 text-xs text-gray-400">En todo tipo de terrenos complejos</p>
+                </div>
+
+                <!-- Cifra 2 -->
+                <div class="flex flex-col items-center text-center px-4">
+                    <div class="p-3 bg-asfalto-900 rounded-lg border border-construccion-500/20 mb-4 text-construccion-500">
+                        <!-- Icono SVG Maquinaria -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <span class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                        +40 Unidades
+                    </span>
+                    <span class="mt-2 text-sm font-semibold uppercase tracking-wider text-construccion-500">
+                        De maquinaria activa
+                    </span>
+                    <p class="mt-1 text-xs text-gray-400">Flota pesada moderna de alta disponibilidad</p>
+                </div>
+
+                <!-- Cifra 3 -->
+                <div class="flex flex-col items-center text-center px-4">
+                    <div class="p-3 bg-asfalto-900 rounded-lg border border-construccion-500/20 mb-4 text-construccion-500">
+                        <!-- Icono SVG Entregas -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <span class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                        100%
+                    </span>
+                    <span class="mt-2 text-sm font-semibold uppercase tracking-wider text-construccion-500">
+                        Obras a tiempo
+                    </span>
+                    <p class="mt-1 text-xs text-gray-400">Planificación rigurosa sin tiempos muertos</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Intermedia: Sobre Nosotros (Para robustecer el contenido semántico) -->
+    <section id="sobre-nosotros" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-construccion-500 uppercase block mb-2">Ingeniería que transforma el suelo</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                    Respaldados por experiencia y capacidad técnica sin límites
+                </h2>
+                <div class="w-20 h-1 bg-construccion-500 mt-4 mb-6"></div>
+                <p class="text-gray-300 leading-relaxed text-base mb-6">
+                    En <span class="font-semibold text-white">Constructora Resder</span>, operamos bajo los estándares más estrictos de seguridad y eficiencia operativa. Nos especializamos en preparar el camino para mega-desarrollos comerciales, industriales y viales.
+                </p>
+                <p class="text-gray-300 leading-relaxed text-base mb-6">
+                    No solo rentamos maquinaria u operamos proyectos, aseguramos la viabilidad topográfica y estructural de cada obra con un equipo técnico altamente cualificado.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                    <div class="flex items-start gap-3">
+                        <span class="text-construccion-500 font-bold text-xl">✓</span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Operadores Homologados</h4>
+                            <p class="text-xs text-gray-400">Personal certificado con miles de horas operativas.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-construccion-500 font-bold text-xl">✓</span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Normativa Ambiental</h4>
+                            <p class="text-xs text-gray-400">Mitigamos impactos optimizando rutas y consumo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative group">
+                <!-- Marco/Borde decorativo de ingeniería -->
+                <div class="absolute -inset-2 rounded-xl textura-lineas opacity-10 group-hover:opacity-20 transition-all duration-300"></div>
+                <div class="relative bg-asfalto-800 border border-asfalto-700 rounded-xl p-3 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=1974&auto=format&fit=crop" 
+                         alt="Obras viales de pavimentación" 
+                         class="w-full h-auto rounded-lg grayscale hover:grayscale-0 transition-all duration-500 shadow-inner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Grid de Flota Pesada y Equipamiento -->
+    <section id="flota" class="py-20 bg-asfalto-800/40 border-y border-asfalto-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-construccion-500 uppercase">Tecnología de Vanguardia</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mt-2">
+                    Nuestra Flota de Alto Tonelaje
+                </h2>
+                <p class="mt-4 text-gray-400">
+                    Contamos con equipamiento propio de última generación, sometido a estrictos programas de mantenimiento preventivo para garantizar un rendimiento óptimo.
+                </p>
+                <div class="w-24 h-1 bg-construccion-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Excavadoras Hidráulicas -->
+                <div class="bg-asfalto-800 border border-asfalto-700 rounded-xl overflow-hidden group hover:border-construccion-500 transition-all duration-300 flex flex-col h-full shadow-lg">
+                    <!-- Cabecera de Tarjeta / Vector de Excavadora -->
+                    <div class="p-6 bg-asfalto-900 flex justify-between items-start border-b border-asfalto-700 relative overflow-hidden">
+                        <div class="z-10">
+                            <span class="text-xs font-bold text-construccion-500 tracking-wider uppercase">Movimiento de Tierras</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Excavadoras Hidráulicas</h3>
+                        </div>
+                        <div class="p-3 bg-asfalto-800 rounded-lg text-construccion-500 z-10">
+                            <!-- Icono personalizado Excavadora -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v13.5M3 16.5h18m-18 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm18 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM12 9H4.5m15 0H12" />
+                                <circle cx="4.5" cy="16.5" r="1.5" fill="currentColor"/>
+                                <circle cx="19.5" cy="16.5" r="1.5" fill="currentColor"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 16.5h9" />
+                            </svg>
+                        </div>
+                        <!-- Sutil fondo dinámico -->
+                        <div class="absolute -right-10 -bottom-10 w-28 h-28 bg-construccion-500/5 rounded-full blur-2xl group-hover:bg-construccion-500/10 transition-all"></div>
+                    </div>
+                    
+                    <!-- Cuerpo -->
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-2xl font-black text-white">1.2 a 4.5 $\text{m}^3$</span>
+                                <span class="text-xs text-gray-400 uppercase font-semibold">capacidad de balde</span>
+                            </div>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Unidades de alto tonelaje ideales para cortes de terreno a cielo abierto, excavaciones profundas para cimentaciones y perfilado de taludes con máxima fuerza hidráulica.
+                            </p>
+                            <ul class="mt-6 space-y-2 text-xs text-gray-400">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Profundidad de excavación superior a 8 metros
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Sistemas inteligentes de control de profundidad
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Uso eficiente de combustible de baja emisión
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <a href="#contacto" class="block text-center py-3 px-4 bg-asfalto-900 group-hover:bg-construccion-500 group-hover:text-asfalto-900 text-white font-bold text-sm rounded transition-all duration-300">
+                                Solicitar Cotización de Alquiler / Obra
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Cargadores Frontales y Volquetas -->
+                <div class="bg-asfalto-800 border border-asfalto-700 rounded-xl overflow-hidden group hover:border-construccion-500 transition-all duration-300 flex flex-col h-full shadow-lg">
+                    <!-- Cabecera de Tarjeta / Vector de Cargador -->
+                    <div class="p-6 bg-asfalto-900 flex justify-between items-start border-b border-asfalto-700 relative overflow-hidden">
+                        <div class="z-10">
+                            <span class="text-xs font-bold text-construccion-500 tracking-wider uppercase">Transporte y Desalojo</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Cargadores y Volquetas</h3>
+                        </div>
+                        <div class="p-3 bg-asfalto-800 rounded-lg text-construccion-500 z-10">
+                            <!-- Icono Volqueta/Cargador -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124l-.321-5.128a3.375 3.375 0 00-3.37-3.161H9.75m-6.75 6.375h14.25M3.75 10.5H18" />
+                            </svg>
+                        </div>
+                        <div class="absolute -right-10 -bottom-10 w-28 h-28 bg-construccion-500/5 rounded-full blur-2xl group-hover:bg-construccion-500/10 transition-all"></div>
+                    </div>
+                    
+                    <!-- Cuerpo -->
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-2xl font-black text-white">15 a 20 $\text{m}^3$</span>
+                                <span class="text-xs text-gray-400 uppercase font-semibold">capacidad de carga</span>
+                            </div>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Optimización en el ciclo de cargue, traslado rápido y desalojo eficiente de material excedente. Equipos robustos aptos para terrenos irregulares y condiciones extremas.
+                            </p>
+                            <ul class="mt-6 space-y-2 text-xs text-gray-400">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Tolvas de acero de alta resistencia
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Cargadores con cucharón de alta penetración
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Despeje y limpieza de terrenos a gran escala
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <a href="#contacto" class="block text-center py-3 px-4 bg-asfalto-900 group-hover:bg-construccion-500 group-hover:text-asfalto-900 text-white font-bold text-sm rounded transition-all duration-300">
+                                Solicitar Cotización de Alquiler / Obra
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Pavimentadoras y Compactadoras -->
+                <div class="bg-asfalto-800 border border-asfalto-700 rounded-xl overflow-hidden group hover:border-construccion-500 transition-all duration-300 flex flex-col h-full shadow-lg">
+                    <!-- Cabecera de Tarjeta / Vector de Compactadora -->
+                    <div class="p-6 bg-asfalto-900 flex justify-between items-start border-b border-asfalto-700 relative overflow-hidden">
+                        <div class="z-10">
+                            <span class="text-xs font-bold text-construccion-500 tracking-wider uppercase">Proyectos Viales</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Vialidad e Infraestructura</h3>
+                        </div>
+                        <div class="p-3 bg-asfalto-800 rounded-lg text-construccion-500 z-10">
+                            <!-- Icono Compactadora / Rodillo -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5m-10.5-6h10.5M3 15h18" />
+                                <circle cx="12" cy="15" r="3" stroke="currentColor" fill="none" />
+                            </svg>
+                        </div>
+                        <div class="absolute -right-10 -bottom-10 w-28 h-28 bg-construccion-500/5 rounded-full blur-2xl group-hover:bg-construccion-500/10 transition-all"></div>
+                    </div>
+                    
+                    <!-- Cuerpo -->
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-2xl font-black text-white">Ancho Variable</span>
+                                <span class="text-xs text-gray-400 uppercase font-semibold">pavimentación de precisión</span>
+                            </div>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Soluciones integrales para la pavimentación de carreteras, calles, parqueaderos y pistas industriales. Compactadoras vibratorias de gran tonelaje para asegurar bases firmes.
+                            </p>
+                            <ul class="mt-6 space-y-2 text-xs text-gray-400">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Compactación dinámica de alta frecuencia
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Distribución homogénea de mezcla asfáltica
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-construccion-500 rounded-full"></span>
+                                    Nivelación y acabado con estándar internacional
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <a href="#contacto" class="block text-center py-3 px-4 bg-asfalto-900 group-hover:bg-construccion-500 group-hover:text-asfalto-900 text-white font-bold text-sm rounded transition-all duration-300">
+                                Solicitar Cotización de Alquiler / Obra
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería / Proyectos Realizados (Adición de valor UI/UX) -->
+    <section id="proyectos" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-construccion-500 uppercase">Garantía de Obra</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mt-2">
+                    Nuestros Proyectos Destacados
+                </h2>
+                <div class="w-20 h-1 bg-construccion-500 mt-4"></div>
+            </div>
+            <p class="mt-4 md:mt-0 text-gray-400 max-w-md">
+                Echa un vistazo a la envergadura de las infraestructuras que hemos consolidado a través del movimiento de tierras y asfalto.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Proyecto 1 -->
+            <div class="relative overflow-hidden rounded-lg group">
+                <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Autopista vial completada" 
+                     class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-asfalto-900 via-asfalto-900/40 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-xs font-bold text-construccion-500 uppercase tracking-widest">Infraestructura Vial</span>
+                    <h4 class="text-lg font-bold text-white mt-1">Autopista Metropolitana Sur</h4>
+                    <p class="text-xs text-gray-300 mt-1">Pavimentación y compactación de 12 km de vía principal.</p>
+                </div>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="relative overflow-hidden rounded-lg group">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Planta de excavación industrial" 
+                     class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-asfalto-900 via-asfalto-900/40 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-xs font-bold text-construccion-500 uppercase tracking-widest">Excavación Masiva</span>
+                    <h4 class="text-lg font-bold text-white mt-1">Complejo Industrial Norte</h4>
+                    <p class="text-xs text-gray-300 mt-1">Preparación de suelo, zanjas y cimentaciones pesadas.</p>
+                </div>
+            </div>
+
+            <!-- Proyecto 3 -->
+            <div class="relative overflow-hidden rounded-lg group">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Movimiento de tierras comercial" 
+                     class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-asfalto-900 via-asfalto-900/40 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-xs font-bold text-construccion-500 uppercase tracking-widest">Movimiento de tierras</span>
+                    <h4 class="text-lg font-bold text-white mt-1">Centro Logístico Terrazas</h4>
+                    <p class="text-xs text-gray-300 mt-1">Remoción y conformación de taludes de más de 80k m³.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer con Formulario de Cotización Rápido y Datos de Contacto -->
+    <footer id="contacto" class="bg-asfalto-900 border-t-2 border-construccion-500 relative overflow-hidden">
+        
+        <!-- Línea superior amarilla/negra de advertencia/construcción -->
+        <div class="h-4 textura-lineas"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                
+                <!-- Columna Izquierda: Información de la Empresa -->
+                <div class="flex flex-col justify-between space-y-8">
+                    <div>
+                        <!-- Logo Footer -->
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="h-10 w-10 flex items-center justify-center bg-construccion-500 rounded text-asfalto-900 font-extrabold text-xl">
+                                R
+                            </div>
+                            <div>
+                                <span class="text-xl font-black tracking-wider text-white">CONSTRUCTORA</span>
+                                <span class="block text-xs font-bold tracking-widest text-construccion-500 -mt-1">RESDER</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed max-w-md">
+                            Sólida trayectoria respaldada por ingeniería robusta y operatividad eficiente. Proveemos soluciones en movimiento de tierra y arriendo de flota pesada a nivel nacional.
+                        </p>
+                    </div>
+
+                    <!-- Datos de Contacto Directo -->
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-construccion-500">Oficinas y Contacto</h4>
+                        
+                        <div class="flex items-start gap-3 text-sm text-gray-300">
+                            <!-- Icono Dirección -->
+                            <svg class="w-5 h-5 text-construccion-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span>Av. Industrial, Sector Canteras 405, Zona Industrial Norte</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-sm text-gray-300">
+                            <!-- Icono Teléfono -->
+                            <svg class="w-5 h-5 text-construccion-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>+56 9 8765 4321 / +56 2 2345 6789</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-sm text-gray-300">
+                            <!-- Icono Email -->
+                            <svg class="w-5 h-5 text-construccion-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>proyectos@constructoraresder.cl</span>
+                        </div>
+                    </div>
+
+                    <!-- Horario de Atención -->
+                    <div class="p-4 bg-asfalto-800 rounded-lg border border-asfalto-700 max-w-sm">
+                        <span class="block text-xs font-bold text-construccion-500 uppercase tracking-widest mb-1">Disponibilidad de Despacho</span>
+                        <p class="text-xs text-gray-300">Maquinaria pesada lista para despacho 24/7 en obras de emergencia o contratos de continuidad operacional.</p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario de Cotización Rápida -->
+                <div class="bg-asfalto-800 border border-asfalto-700 rounded-xl p-8 shadow-xl relative">
+                    <h3 class="text-xl font-bold text-white uppercase tracking-tight mb-2">Presupuesto y Cotización</h3>
+                    <p class="text-xs text-gray-400 mb-6">Completa el formulario y recibe una propuesta de viabilidad técnica y económica en menos de 24 horas.</p>
+                    
+                    <form onsubmit="event.preventDefault(); document.getElementById('success-message').classList.remove('hidden'); this.reset();" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Nombre Completo</label>
+                                <input type="text" id="name" required class="w-full bg-asfalto-900 border border-asfalto-700 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-construccion-500 focus:ring-1 focus:ring-construccion-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Empresa / Razón Social</label>
+                                <input type="text" id="company" class="w-full bg-asfalto-900 border border-asfalto-700 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-construccion-500 focus:ring-1 focus:ring-construccion-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Email Corporativo</label>
+                                <input type="email" id="email" required class="w-full bg-asfalto-900 border border-asfalto-700 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-construccion-500 focus:ring-1 focus:ring-construccion-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Teléfono de Contacto</label>
+                                <input type="tel" id="phone" required class="w-full bg-asfalto-900 border border-asfalto-700 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-construccion-500 focus:ring-1 focus:ring-construccion-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service-type" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Servicio Requerido</label>
+                            <select id="service-type" class="w-full bg-asfalto-900 border border-asfalto-700 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-construccion-500 focus:ring-1 focus:ring-construccion-500 transition-colors">
+                                <option value="excavacion">Movimiento de Tierras & Excavación</option>
+                                <option value="vial">Proyectos Viales & Pavimentación</option>
+                                <option value="alquiler">Arriendo de Maquinaria Pesada</option>
+                                <option value="otro">Obras Civiles Generales</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Detalles de la Obra (Ubicación, Volumen $\text{m}^3$, Plazos)</label>
+                            <textarea id="message" rows="4" required class="w-full bg-asfalto-900 border border-asfalto-700 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-construccion-500 focus:ring-1 focus:ring-construccion-500 transition-colors" placeholder="Indica metros cúbicos estimados o el tipo de maquinaria requerida..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-construccion-500 hover:bg-construccion-600 text-asfalto-900 font-extrabold uppercase tracking-wider rounded transition-colors duration-300">
+                            Enviar Solicitud de Presupuesto
+                        </button>
+
+                        <!-- Mensaje de éxito simulado (Modal de UI moderna) -->
+                        <div id="success-message" class="hidden absolute inset-0 bg-asfalto-800/95 flex flex-col items-center justify-center p-6 text-center rounded-xl transition-opacity duration-300">
+                            <div class="h-16 w-16 bg-construccion-500 text-asfalto-900 rounded-full flex items-center justify-center text-3xl font-bold mb-4 shadow-lg shadow-construccion-500/20">
+                                ✓
+                            </div>
+                            <h4 class="text-xl font-bold text-white uppercase">Solicitud Recibida</h4>
+                            <p class="text-sm text-gray-300 mt-2 max-w-xs">Tu solicitud ha sido catalogada y asignada a un Ingeniero de Proyectos. Nos contactaremos en breve.</p>
+                            <button type="button" onclick="document.getElementById('success-message').classList.add('hidden')" class="mt-6 px-6 py-2 bg-asfalto-900 hover:bg-asfalto-700 text-white font-bold text-xs rounded uppercase tracking-wider transition-colors">
+                                Entendido
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Créditos y Derechos Reservados -->
+            <div class="mt-16 pt-8 border-t border-asfalto-800 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+                <p>&copy; 2026 Constructora Resder. Todos los derechos reservados. Soluciones viales e infraestructura pesada.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-construccion-500 transition-colors">Políticas de Seguridad Ocupacional</a>
+                    <a href="#" class="hover:text-construccion-500 transition-colors">Términos de Arriendo</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Inline para interactividad fluida del menú de navegación móvil -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            
+            // Toggle de estados
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>
